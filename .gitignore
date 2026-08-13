@@ -1,0 +1,33 @@
+# Build
+build/
+build-*/
+out/
+dist/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+compile_commands.json
+install_manifest.txt
+*.vcxproj*
+*.sln
+*.user
+.vs/
+.vscode/
+.idea/
+
+# Qt / local tooling
+*.qmlc
+*.jsc
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# Local MySQL / spell preview data (optional; place Spell.csv under dbc_export/)
+dbc_export/Spell.csv
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
