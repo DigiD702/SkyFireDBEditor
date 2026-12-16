@@ -3,6 +3,8 @@
 #include <mysql.h>
 
 #include <QByteArray>
+#include <QCoreApplication>
+#include <QDir>
 
 struct DatabaseConnection::MySqlHandle
 {
@@ -34,6 +36,13 @@ bool DatabaseConnection::connect(const DatabaseCredentials& credentials, QString
 
     unsigned int timeout = 10;
     mysql_options(_mysql->connection, MYSQL_OPT_CONNECT_TIMEOUT, &timeout);
+
+    // MySQL 9+ client libraries ship mysql_native_password (and other auth methods)
+    // as loadable plugins. Point libmysql at the plugin folder we deploy next to the
+    // executable so accounts using those auth methods can still log in.
+    const QByteArray pluginDir = QDir::toNativeSeparators(
+        QCoreApplication::applicationDirPath() + QStringLiteral("/plugin")).toLocal8Bit();
+    mysql_options(_mysql->connection, MYSQL_PLUGIN_DIR, pluginDir.constData());
 
     if (!mysql_real_connect(
             _mysql->connection,

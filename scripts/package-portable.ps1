@@ -441,6 +441,16 @@ else
     Write-Warning "libmysql.dll not found next to the built executable."
 }
 
+$mysqlPluginDir = Join-Path $buildOutputDir "plugin"
+if (Test-Path -LiteralPath $mysqlPluginDir)
+{
+    Copy-Item -LiteralPath $mysqlPluginDir -Destination $stageDir -Recurse -Force
+}
+else
+{
+    Write-Warning "MySQL client plugin folder not found next to the built executable (mysql_native_password logins will fail)."
+}
+
 $qtPrefix = $null
 $cachePath = Join-Path $buildDirPath "CMakeCache.txt"
 if (Test-Path -LiteralPath $cachePath)

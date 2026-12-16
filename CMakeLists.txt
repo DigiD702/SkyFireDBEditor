@@ -116,6 +116,19 @@ if(WIN32 AND MYSQL_DLL)
             "$<TARGET_FILE_DIR:SkyFireDBEditor>"
         COMMENT "Copy libmysql.dll next to SkyFireDBEditor"
     )
+
+    # MySQL 9+ moved mysql_native_password out of libmysql into a loadable plugin.
+    get_filename_component(MYSQL_DLL_DIR "${MYSQL_DLL}" DIRECTORY)
+    set(MYSQL_NATIVE_PASSWORD_PLUGIN "${MYSQL_DLL_DIR}/plugin/mysql_native_password.dll")
+    if(EXISTS "${MYSQL_NATIVE_PASSWORD_PLUGIN}")
+        add_custom_command(TARGET SkyFireDBEditor POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:SkyFireDBEditor>/plugin"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${MYSQL_NATIVE_PASSWORD_PLUGIN}"
+                "$<TARGET_FILE_DIR:SkyFireDBEditor>/plugin"
+            COMMENT "Copy mysql_native_password.dll client plugin next to SkyFireDBEditor"
+        )
+    endif()
 endif()
 
 if(SKYFIRE_DB_EDITOR_BUNDLE_SPELL_CSV)
