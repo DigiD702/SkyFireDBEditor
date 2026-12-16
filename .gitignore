@@ -31,3 +31,6 @@ dbc_export/Spell.csv
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Generated from app_icon.png at build time
+src/resources/app_icon.ico
